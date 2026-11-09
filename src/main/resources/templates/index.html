@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments/header :: head('Matériels')}"><title>Prêt'Matos</title></head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="container-fluid">
+    <section class="my-5">
+        <div th:if="${success}" class="alert theme-success" role="alert" th:text="${success}"></div>
+        <div th:if="${error}" class="alert theme-danger" role="alert" th:text="${error}"></div>
+    </section>
+
+    <h1 class="d-flex justify-content-center my-5">Matériels</h1>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Numéro d'inventaire</th>
+                <th>Nom</th>
+                <th>Catégorie</th>
+                <th>Statut</th>
+                <th>Emprunteur</th>
+                <th>Retour prévu</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="materiel : ${materiels}" th:with="emprunt=${emprunts[materiel.getId()]}">
+                <td th:text="${materiel.getId()}">1</td>
+                <td th:text="${materiel.getNumeroInventaire()}">CAM-001</td>
+                <td th:text="${materiel.getNom()}">Caméra</td>
+                <td th:text="${materiel.getCategorie()}">VIDEO</td>
+                <td>
+                    <span th:if="${emprunt == null}" class="badge bg-success fg-white">Disponible</span>
+                    <span th:unless="${emprunt == null}" class="badge bg-warning">Emprunté</span>
+                </td>
+                <td th:text="${emprunt != null} ? ${emprunt.getEmprunteur()} : '-'">Alain Proviste</td>
+                <td th:text="${emprunt != null} ? ${#temporals.format(emprunt.getDateRetourPrevue(), 'dd/MM/YYYY')} : '-'">12/12/2012</td>
+                <td>
+                    <form th:if="${emprunt != null}" th:action="@{/emprunts/{id}/retour(id=${emprunt.id})}" method="post">
+                        <button type="submit" class="btn-solid theme-success">Retour</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

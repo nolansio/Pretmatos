@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments/header :: head('Emprunts')}"><title>Prêt'Matos</title></head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="container">
+    <h1 class="d-flex justify-content-center my-5">Emprunt</h1>
+
+    <form class="d-flex flex-column justify-content-center" th:action="@{/emprunts}" th:object="${form}" method="post" novalidate>
+        <div th:if="${#fields.hasGlobalErrors()}" class="alert theme-danger my-5" role="alert">
+            <p th:each="erreur : ${#fields.globalErrors()}" th:text="${erreur}" class="mb-0"></p>
+        </div>
+
+        <div class="mb-3">
+            <label for="materielId" class="form-label">Matériel</label>
+            <select id="materielId" th:field="*{materielId}" class="form-control">
+                <option value="">Choisir un matériel</option>
+                <option
+                    th:each="materiel : ${materiels}"
+                    th:value="${materiel.getId()}"
+                    th:text="${materiel.getNumeroInventaire() + ' - ' + materiel.getNom()}">
+                </option>
+            </select>
+            <div th:if="${#fields.hasErrors('materielId')}" th:errors="*{materielId}" class="fg-danger mt-1"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="emprunteur" class="form-label">Emprunteur</label>
+            <input type="text" id="emprunteur" th:field="*{emprunteur}" class="form-control">
+            <div th:if="${#fields.hasErrors('emprunteur')}" th:errors="*{emprunteur}" class="fg-danger mt-1"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="dateEmprunt" class="form-label">Date d'emprunt</label>
+            <input type="date" id="dateEmprunt" th:field="*{dateEmprunt}" class="form-control">
+            <div th:if="${#fields.hasErrors('dateEmprunt')}" th:errors="*{dateEmprunt}" class="fg-danger mt-1"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="dateRetourPrevue" class="form-label">Date de retour prévue</label>
+            <input type="date" id="dateRetourPrevue" th:field="*{dateRetourPrevue}" class="form-control">
+            <div th:if="${#fields.hasErrors('dateRetourPrevue')}" th:errors="*{dateRetourPrevue}" class="fg-danger mt-1"></div>
+        </div>
+
+        <button type="submit" class="btn-solid theme-success my-5">Enregistrer</button>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

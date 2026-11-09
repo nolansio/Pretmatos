@@ -1,0 +1,14 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-pretmatos}
+      APP_USER: ${SPRING_DATASOURCE_USERNAME:-pretmatos}
+      APP_USER_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-pretmatos}
+    ports:
+      - "1521:1521"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
