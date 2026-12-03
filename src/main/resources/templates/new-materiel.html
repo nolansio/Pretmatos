@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments/header :: head('Nouveau matériel')}"><title>Prêt'Matos</title></head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="container">
+    <h1 class="d-flex justify-content-center my-5">Nouveau matériel</h1>
+
+    <form class="d-flex flex-column justify-content-center" th:action="@{/materiels}" th:object="${form}" method="post" novalidate>
+        <div th:if="${#fields.hasGlobalErrors()}" class="alert theme-danger my-5" role="alert">
+            <p th:each="erreur : ${#fields.globalErrors()}" th:text="${erreur}" class="mb-0"></p>
+        </div>
+
+        <div class="mb-3">
+            <label for="nom" class="form-label">Nom</label>
+            <input type="text" id="nom" th:field="*{nom}" class="form-control">
+            <div th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}" class="fg-danger mt-1"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="numeroInventaire" class="form-label">Numéro d'Inventaire</label>
+            <input type="text" id="numeroInventaire" th:field="*{numeroInventaire}" class="form-control">
+            <div th:if="${#fields.hasErrors('numeroInventaire')}" th:errors="*{numeroInventaire}" class="fg-danger mt-1"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="categorie" class="form-label">Catégorie</label>
+            <select id="categorie" th:field="*{categorie}" class="form-control">
+                <option value="">Choisir une catégorie</option>
+                <option
+                    th:each="categorie : ${categories}"
+                    th:value="${categorie}"
+                    th:text="${categorie}">
+                </option>
+            </select>
+            <div th:if="${#fields.hasErrors('categorie')}" th:errors="*{categorie}" class="fg-danger mt-1"></div>
+        </div>
+
+        <button type="submit" class="btn-solid theme-success my-5">Enregistrer</button>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

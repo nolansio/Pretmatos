@@ -3,7 +3,6 @@ package fr.lafabrique.pretmatos.web;
 import fr.lafabrique.pretmatos.service.EmpruntService;
 import fr.lafabrique.pretmatos.service.MaterielService;
 import jakarta.validation.Valid;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -46,7 +45,7 @@ public class EmpruntController {
         model.addAttribute("form", empruntForm);
         model.addAttribute("materiels", materielService.getAll());
 
-        return "emprunts";
+        return "new-emprunt";
     }
 
     @PostMapping
@@ -54,7 +53,7 @@ public class EmpruntController {
         if (bindingResult.hasErrors()) {
             model.addAttribute("materiels", materielService.getAll());
 
-            return "emprunts";
+            return "new-emprunt";
         }
 
         try {
@@ -75,7 +74,7 @@ public class EmpruntController {
             bindingResult.reject("rule", reason);
             model.addAttribute("materiels", materielService.getAll());
 
-            return "emprunts";
+            return "new-emprunt";
         }
 
         redirectAttributes.addFlashAttribute("success", "Emprunt enregistré");

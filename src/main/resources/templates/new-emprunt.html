@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="fr">
-<head th:replace="~{fragments/header :: head('Emprunts')}"><title>Prêt'Matos</title></head>
+<head th:replace="~{fragments/header :: head('Nouvel emprunt')}"><title>Prêt'Matos</title></head>
 <body>
 
 <nav th:replace="~{fragments/navbar :: navbar}"></nav>
 
 <main class="container">
-    <h1 class="d-flex justify-content-center my-5">Emprunt</h1>
+    <h1 class="d-flex justify-content-center my-5">Nouvel emprunt</h1>
 
     <form class="d-flex flex-column justify-content-center" th:action="@{/emprunts}" th:object="${form}" method="post" novalidate>
         <div th:if="${#fields.hasGlobalErrors()}" class="alert theme-danger my-5" role="alert">

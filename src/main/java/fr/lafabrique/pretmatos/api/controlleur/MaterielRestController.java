@@ -1,12 +1,16 @@
 package fr.lafabrique.pretmatos.api.controlleur;
 
+import fr.lafabrique.pretmatos.api.dto.MaterielCreateDTO;
 import fr.lafabrique.pretmatos.api.dto.MaterielDTO;
 import fr.lafabrique.pretmatos.domaine.Emprunt;
 import fr.lafabrique.pretmatos.domaine.Materiel;
 import fr.lafabrique.pretmatos.service.EmpruntService;
 import fr.lafabrique.pretmatos.service.MaterielService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.List;
 
 
@@ -30,7 +34,9 @@ class MaterielRestController {
             return materielDTOs;
         }
 
-        return materielDTOs.stream().filter((materielDTO) -> materielDTO.disponible() == disponible).toList();
+        return materielDTOs.stream().filter(
+            materielDTO -> materielDTO.disponible() == disponible
+        ).toList();
     }
 
     @GetMapping("/{id}")
@@ -38,6 +44,20 @@ class MaterielRestController {
         Materiel materiel = materielService.get(id);
 
         return this.toDTO(materiel);
+    }
+
+    @PostMapping
+    public ResponseEntity<MaterielDTO> nouveau(@Valid @RequestBody MaterielCreateDTO request) {
+        Materiel materiel = materielService.nouveau(
+            request.nom(),
+            request.numeroInventaire(),
+            request.categorie()
+        );
+
+        MaterielDTO response = MaterielDTO.from(materiel, null);
+        URI location = URI.create("/api/materiels/" + materiel.getId());
+
+        return ResponseEntity.created(location).body(response);
     }
 
     private MaterielDTO toDTO(Materiel materiel) {

@@ -38,13 +38,15 @@ public class MaterielService {
     }
 
     @Transactional
-    public void nouveau(String nom, String numeroInventaire, Categorie categorie) {
+    public Materiel nouveau(String nom, String numeroInventaire, Categorie categorie) {
         if (materielRepository.existsByNumeroInventaire(numeroInventaire)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Numéro d'inventaire déjà existant");
         }
 
         Materiel materiel = new Materiel(nom, numeroInventaire, categorie);
         materielRepository.save(materiel);
+
+        return materiel;
     }
 
     @Transactional
